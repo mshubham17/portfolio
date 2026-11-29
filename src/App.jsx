@@ -116,7 +116,7 @@ export default function App() {
               <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={iconLink}>{icons.github}</a>
               <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={iconLink}>{icons.linkedin}</a>
               <a href={`mailto:${PROFILE.email}`} aria-label="Email" className={iconLink}>{icons.mail}</a>
-              <a href={PROFILE.cv} download className="ml-2 text-base underline underline-offset-4">Download CV</a>
+              <a href={PROFILE.cv} download="Shubham_Mehta_Resume.pdf" type="application/pdf" className="ml-2 text-base underline underline-offset-4">Download CV</a>
               <span className="ml-2 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-mute">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />{PROFILE.badge}
               </span>
