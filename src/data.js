@@ -17,6 +17,7 @@ export const ABOUT = {
     "Away from the keyboard I enjoy films, reading, and I like exploring history, geopolitics, aviation, astronomy and espionage. I'm naturally curious about how systems work, whether in technology or the real world.",
   ],
 
+
   quotes: [
     { text: "Hard work beats talent when talent doesn't work hard.", by: "Tim Notke" },
     { text: "Success is nothing more than a few simple disciplines, practiced every day.", by: "Jim Rohn" },
@@ -36,7 +37,7 @@ export const ABOUT = {
     {text :"You miss 100% of the shots you don't take.", by: "Wayne Gretzky"},
     {text : "The journey of a thousand miles begins with a single step.", by : "Lao Tzu"}
   ],
-  tech: ["React", "Node.js", "MongoDB", "Docker", "Vercel", "Tailwind CSS", "Git"],
+  tech: ["React","Python", "JavaScript", "Node.js", "MongoDB", "Docker", "iTwin", "Tailwind CSS", "ESP32","Git", "Github"],
 };
 
 export const EXPERIENCE = [
