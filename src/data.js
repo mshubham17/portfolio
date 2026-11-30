@@ -36,7 +36,7 @@ export const ABOUT = {
     {text :"You miss 100% of the shots you don't take.", by: "Wayne Gretzky"},
     {text : "The journey of a thousand miles begins with a single step.", by : "Lao Tzu"}
   ],
-  tech: ["React", "Node.js", "MongoDB", "Docker", "Vercel", "Tailwind CSS", "Git", "GitHub"],
+  tech: ["React", "Node.js", "MongoDB", "Docker", "Vercel", "Tailwind CSS", "Git"],
 };
 
 export const EXPERIENCE = [
