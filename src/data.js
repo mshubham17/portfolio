@@ -7,7 +7,7 @@ export const PROFILE = {
   email: "mehtashubham172@gmail.com",
   github: "https://github.com/mshubham17",
   linkedin: "https://www.linkedin.com/in/shubham172",
-  cv: "/Shubham_Resume.pdf",
+  cv: "/Shubham's Resume.pdf",
 };
 
 export const ABOUT = {
