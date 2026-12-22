@@ -42,7 +42,7 @@ export const ABOUT = {
 
 export const EXPERIENCE = [
   {
-    company: "Aetos Digilog", role: "Operations Intern", period: "Apr 2026 to December 2026", current: true,
+    company: "Aetos Digilog", role: "Operations Intern", period: "Apr 2026 to December 2026",
     points: [
       "Developed and maintained Power BI dashboards to track warehouse KPIs, inventory movement, and operational performance.",
       "Analyzed WMS data and warehouse processes using SQL and Advanced Excel to identify operational bottlenecks and improve workflow efficiency.",
