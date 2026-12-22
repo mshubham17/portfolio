@@ -42,7 +42,7 @@ export const ABOUT = {
 
 export const EXPERIENCE = [
   {
-    company: "Aetos Digilog", role: "Operations Intern", period: "Apr 2026 to December 2026",
+    company: "Aetos Digilog", role: "Operations Intern", period: "April 2026 to December 2026",
     points: [
       "Developed and maintained Power BI dashboards to track warehouse KPIs, inventory movement, and operational performance.",
       "Analyzed WMS data and warehouse processes using SQL and Advanced Excel to identify operational bottlenecks and improve workflow efficiency.",
@@ -51,7 +51,7 @@ export const EXPERIENCE = [
   {
     company: "Self Employed", role: "Freelance Web Developer", period: "Jan to Feb 2026",
     points: [
-      "Completed small freelance web development gigs for clients, building simple and responsive websites.",
+      "Completed a few freelance web development gigs for clients, building simple and responsive websites.",
       "Worked with HTML, CSS, JavaScript, and basic React to build landing pages and small web projects.",
     ],
   },
