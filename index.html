@@ -1,18 +1,52 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shubham Mehta | Full-Stack Developer and IoT enthusiast</title>
-    <meta name="description" content="Portfolio of Shubham Mehta, a Full-Stack Developer and IoT enthusiast. Projects in computer vision and RAG, plus experience across web and operations." />
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("js");
+        var t;
+        try { t = localStorage.getItem("theme"); } catch (e) {}
+        if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        if (t === "light") d.classList.add("light");
+      })();
+    </script>
+    <title>Shubham Mehta: developer, tinkerer, occasional stargazer</title>
+    <meta name="description" content="Shubham Mehta is a computer science graduate who builds web apps, IoT hardware and space-themed side projects like a live 3D ISS tracker." />
+    <meta name="author" content="Shubham Mehta" />
+    <link rel="canonical" href="https://mshubham.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f3ed" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark light" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Shubham Mehta | Full-Stack Developer and IoT enthusiast" />
-    <meta property="og:description" content="Into web development and IoT. I write code, connect hardware, and Google responsibly." />
+    <meta property="og:site_name" content="Shubham Mehta" />
+    <meta property="og:title" content="Shubham Mehta: developer, tinkerer, occasional stargazer" />
+    <meta property="og:description" content="Web apps, ESP32s and a live 3D ISS tracker. A computer science graduate who likes finding out how things work." />
     <meta property="og:url" content="https://mshubham.vercel.app/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#151412" />
-    <meta name="color-scheme" content="dark" />
+    <meta property="og:image" content="https://mshubham.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shubham Mehta: developer, tinkerer, occasional stargazer" />
+    <meta name="twitter:description" content="Web apps, ESP32s and a live 3D ISS tracker." />
+    <meta name="twitter:image" content="https://mshubham.vercel.app/og.png" />
+
+    <link rel="preconnect" href="https://api.wheretheiss.at" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shubham Mehta",
+        "url": "https://mshubham.vercel.app/",
+        "jobTitle": "Software developer",
+        "alumniOf": "Manipal University Jaipur",
+        "sameAs": ["https://github.com/mshubham17", "https://www.linkedin.com/in/shubham172"]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
