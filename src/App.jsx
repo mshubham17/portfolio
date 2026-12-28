@@ -1,194 +1,47 @@
-import { useEffect, useState } from "react";
-import { PROFILE, ABOUT, EXPERIENCE, PROJECTS, CONTACT } from "@/data";
-import { BlackHole } from "@/components/BlackHole";
+import { useCallback, useState } from "react";
+import { Header } from "@/components/Header";
+import { Cursor } from "@/components/Cursor";
 import { Sky } from "@/components/Sky";
 import { Altitude } from "@/components/Altitude";
+import { Hero } from "@/sections/Hero";
+import { About } from "@/sections/About";
+import { Projects } from "@/sections/Projects";
+import { WorkLog } from "@/sections/WorkLog";
+import { Contact } from "@/sections/Contact";
+import { Footer } from "@/sections/Footer";
+import { useReveal } from "@/lib/hooks";
 
-const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const scrollToId = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
-const toTop = () => window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" });
-
-const Icon = ({ d, ...p }) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...p}>{d}</svg>
-);
-const icons = {
-  github: <Icon d={<path d="M9 19c-4 1.5-4-2-6-2m12 4v-3.5c0-1 .1-1.4-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.800 5.400 3.100 5.400 3.100a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21" />} />,
-  linkedin: <Icon d={<><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6Z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></>} />,
-  mail: <Icon d={<><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></>} />,
-  chevron: <Icon d={<path d="m9 6 6 6-6 6" />} width="16" height="16" />,
-  plane: <Icon d={<path d="M17.800 19.200 16 11l3.500-3.500C21 6 21.500 4 21.500 4s-2 .5-3.500 2L14.500 9.500 6.300 7.700l-1.100 1.100 6.300 3.400-3.500 3.500-3-.5L4 16.300l3.500 1.200 1.200 3.500 1.100-1.100-.5-3 3.500-3.500 3.400 6.300 1.100-1.100Z" />} width="16" height="16" />,
-};
-
-const linkCls = "text-mute transition-colors hover:text-ink";
-
-function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
-    on(); window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
-  return (
-    <header className={`sticky top-0 z-30 transition-colors ${scrolled ? "border-b border-line bg-bg/80 backdrop-blur-md" : "border-b border-transparent"}`}>
-      <div className="mx-auto flex h-14 max-w-[640px] items-center justify-between px-5">
-        <a href="#top" onClick={(e) => { e.preventDefault(); toTop(); }} className="flex items-center gap-2 font-medium">
-          Shubham <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-        </a>
-        <nav aria-label="Primary" className="flex items-center gap-4 text-sm sm:gap-6 sm:text-base">
-          <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToId("projects"); }} className={`${linkCls}`}>Projects</a>
-          <a href="#work" onClick={(e) => { e.preventDefault(); scrollToId("work"); }} className={`${linkCls}`}>Work</a>
-          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className={`${linkCls}`}>Contact</a>
-        </nav>
-      </div>
-    </header>
-  );
-}
-
-const H2 = ({ children, id }) => <h2 id={id} className="mb-5 font-display text-2xl tracking-tight">{children}</h2>;
-
-function Contact() {
-  const [status, setStatus] = useState("");
-  const [sending, setSending] = useState(false);
-  const submit = async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const key = import.meta.env.VITE_WEB3FORMS_KEY;
-    if (!key) { setStatus("Contact form isn't configured yet. Please email me directly."); return; }
-    const f = new FormData(form);
-    setSending(true);
-    setStatus("Sending...");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: key,
-          subject: `Portfolio message from ${f.get("name")}`,
-          name: f.get("name"),
-          email: f.get("email"),
-          message: f.get("message"),
-        }),
-      });
-      const data = await res.json();
-      if (!data.success) throw new Error(data.message);
-      form.reset();
-      setStatus("Thanks! Your message has been sent.");
-    } catch {
-      setStatus("Something went wrong. Please try again or email me directly.");
-    } finally {
-      setSending(false);
-    }
-  };
-  const field = "w-full rounded-lg border border-line bg-card px-3 py-2 text-base placeholder:text-mute focus:border-accent";
-  return (
-    <section id="contact" aria-labelledby="contact-h" className="scroll-mt-20 py-10">
-      <H2 id="contact-h">Contact</H2>
-      <p className="mb-6 text-mute">{CONTACT.note}</p>
-      <form id="contact-form" onSubmit={submit} className="space-y-3">
-        <label className="block text-base"><span className="mb-1 block text-mute">Name</span><input name="name" required autoComplete="name" className={field} /></label>
-        <label className="block text-base"><span className="mb-1 block text-mute">Email</span><input name="email" type="email" required autoComplete="email" className={field} /></label>
-        <label className="block text-base"><span className="mb-1 block text-mute">Message</span><textarea name="message" rows={4} required className={field} /></label>
-        <button type="submit" disabled={sending} className="rounded-lg bg-ink px-5 py-2.5 text-base font-medium text-bg hover:opacity-90 disabled:opacity-60">{sending ? "Sending..." : "Send message"}</button>
-        <p role="status" aria-live="polite" className="min-h-5 text-base text-mute">{status}</p>
-      </form>
-    </section>
-  );
-}
+const THEME_COLOR = { dark: "#0f0e0c", light: "#f6f3ed" };
 
 export default function App() {
-  const [showAll, setShowAll] = useState(false);
-  const [quote] = useState(() => ABOUT.quotes[Math.floor(Math.random() * ABOUT.quotes.length)]);
+  const [theme, setTheme] = useState(() => (document.documentElement.classList.contains("light") ? "light" : "dark"));
+  const toggleTheme = useCallback(() => {
+    setTheme((t) => {
+      const next = t === "light" ? "dark" : "light";
+      document.documentElement.classList.toggle("light", next === "light");
+      document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", THEME_COLOR[next]));
+      try { localStorage.setItem("theme", next); } catch { return next; }
+      return next;
+    });
+  }, []);
 
-  const iconLink = "p-1.5 text-mute transition-colors hover:text-ink";
+  useReveal();
+
   return (
     <>
-      <BlackHole />
-      <Sky />
+      {theme === "dark" && <Sky />}
       <Altitude />
+      <Cursor />
       <div className="relative z-10">
-        <Header />
-        <main id="top" className="mx-auto max-w-[640px] px-5">
-          <section className="pb-16 pt-16 sm:pt-24">
-            <h1 className="font-display text-5xl font-semibold tracking-tight sm:text-6xl">{PROFILE.name}</h1>
-            <p className="mt-3 text-lg">{PROFILE.subtitle}</p>
-            <p className="mt-3 text-mute">{PROFILE.tagline}</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3">
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={iconLink}>{icons.github}</a>
-              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={iconLink}>{icons.linkedin}</a>
-              <a href={`mailto:${PROFILE.email}`} aria-label="Email" className={iconLink}>{icons.mail}</a>
-              <a href={PROFILE.cv} download="Shubham_Mehta_Resume.pdf" type="application/pdf" className="ml-2 text-base underline underline-offset-4">Download CV</a>
-              <span className="ml-2 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm text-mute">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />{PROFILE.badge}
-              </span>
-            </div>
-          </section>
-
-          <section id="about" aria-labelledby="about-h" className="scroll-mt-20 py-10">
-            <H2 id="about-h">{ABOUT.heading}</H2>
-            <div className="space-y-4 text-mute">{ABOUT.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>
-            <blockquote className="my-8 border-l-2 border-accent pl-4">
-              <p className="italic">“{quote.text}”</p>
-              <footer className="mt-1 text-base text-mute">{quote.by}</footer>
-            </blockquote>
-            <div><p className="text-base">Technologies I work with:</p><div className="mt-3 flex flex-wrap gap-2">{ABOUT.tech.map((t) => <span key={t} className="rounded-full border border-line px-3 py-1 text-sm text-ink/90">{t}</span>)}</div></div>
-          </section>
-
-          <section id="projects" aria-labelledby="proj-h" className="scroll-mt-20 py-10">
-            <H2 id="proj-h">Featured work</H2>
-            <div className="space-y-8">
-              {(showAll ? PROJECTS : PROJECTS.slice(0, 2)).map((p) => (
-                <article key={p.title}>
-                  {p.image && (
-                    <img src={p.image} alt={`${p.title} screenshot`} loading="lazy" width="1000" height="560"
-                      className="mb-4 aspect-[16/9] w-full rounded-xl border border-line object-cover object-top" />
-                  )}
-                  <div className="flex items-baseline justify-between gap-4">
-                    <h3 className="text-lg font-medium">{p.title}</h3>
-                    <span className="flex gap-4 text-base">
-                      {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="underline underline-offset-4">Live</a>}
-                      <a href={p.code} target="_blank" rel="noreferrer" className="underline underline-offset-4">Code</a>
-                    </span>
-                  </div>
-                  <p className="mt-1 text-mute">{p.blurb}</p>
-                  <div className="mt-3 flex flex-wrap gap-2">{p.tags.map((t) => <span key={t} className="rounded-full border border-line px-3 py-1 text-sm text-ink/80">{t}</span>)}</div>
-                </article>
-              ))}
-              {PROJECTS.length > 2 && (
-                <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll}
-                  className="rounded-full border border-line px-5 py-2.5 text-base text-ink hover:border-mute">
-                  {showAll ? "Show fewer projects" : `Show more projects (${PROJECTS.length - 2})`}
-                </button>
-              )}
-            </div>
-          </section>
-
-          <section id="work" aria-labelledby="work-h" className="scroll-mt-20 py-10">
-            <H2 id="work-h">Work experience</H2>
-            <div className="divide-y divide-line rounded-xl border border-line bg-bg/80 px-4 backdrop-blur-md">
-              {EXPERIENCE.map((e) => (
-                <details key={e.company} className="group py-4">
-                  <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-                    <span className="text-mute transition-transform group-open:rotate-90">{icons.chevron}</span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-lg font-medium">{e.company}{e.current && <span className="ml-2 rounded-full border border-line px-2 py-0.5 align-middle text-xs font-normal text-mute">Working</span>}</span>
-                      <span className="block text-base text-ink/70">{e.role}</span>
-                      <span className="mt-0.5 block text-sm text-mute sm:hidden">{e.period}</span>
-                    </span>
-                    <span className="hidden shrink-0 text-sm text-mute sm:block">{e.period}</span>
-                  </summary>
-                  <ul className="mt-3 list-disc space-y-2 pl-8 text-base text-ink/80">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                </details>
-              ))}
-            </div>
-          </section>
-
+        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <main id="main">
+          <Hero />
+          <About />
+          <Projects />
+          <WorkLog />
           <Contact />
         </main>
-        <footer className="mx-auto max-w-[640px] px-5 pb-16 pt-6">
-          <button type="button" onClick={toTop} className="inline-flex items-center gap-2 text-base text-mute hover:text-ink">
-            {icons.plane} Cleared for takeoff
-          </button>
-        </footer>
+        <Footer />
       </div>
     </>
   );
